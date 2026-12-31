@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeFold: Messages to the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&family=Poppins:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><span><img src="assets/icons/logo.svg" alt=""></span>TimeFold</a>
+  <nav><a href="#home">Home</a><a href="#how">How It Works</a><a href="#capsules">My Capsules <i id="dot" hidden></i></a><a href="#about">About</a></nav>
+  <a class="btn primary" href="#create">Create Capsule</a>
+</div></header>
+<p id="toast" role="status" hidden></p>
+
+<main>
+<section id="view-home" class="view">
+  <div class="wrap hero">
+    <div>
+      <p class="mono">Digital Time Capsule Vault</p>
+      <h1>Dear Future Me, There's Something I Saved For You.</h1>
+      <p class="soft">Your present self leaves a message. Your future self discovers it. Write heartfelt letters, preserve fleeting memories, record your boldest dreams, and seal them until the exact day they are meant to be opened.</p>
+      <div class="row"><a class="btn primary" href="#create">Create Your Time Capsule</a><a class="btn" href="#how">Explore How It Works</a></div>
+      <p class="soft row small"><span>Sealed until your chosen date</span><span>Shared friendship capsules</span></p>
+    </div>
+    <figure class="card"><img src="assets/images/envelope.png" alt="Glowing sealed lavender envelope"><figcaption><strong>Capsule #2049</strong><br><span class="soft">Sealed for New Year's Eve</span> <span class="pill">Dec 31, 2030</span></figcaption></figure>
+  </div>
+  <div id="how" class="wrap section">
+    <h2>Three Quiet Steps Across Time</h2>
+    <p class="soft">No complex setup—just a peaceful space to capture who you are right now and send it forward.</p>
+    <div class="grid three">
+      <article class="card"><h3>Write your message.</h3><p class="soft">Pour out your honest thoughts, current dreams, or a story from today in a distraction-free letter editor.</p></article>
+      <article class="card"><h3>Choose your future date.</h3><p class="soft">Pick a milestone birthday, an anniversary, or a quiet Tuesday five years away. Until then, the wax seal stays closed.</p></article>
+      <article class="card"><h3>Unlock and rediscover your memories.</h3><p class="soft">When the day arrives, break the digital seal to read your past words and reflect on how far you have come.</p></article>
+    </div>
+  </div>
+  <div class="wrap section split">
+    <div><h2>Capsules for Every Kind of Moment</h2><p class="soft">Whether you are writing solo, celebrating a future birthday, or sealing a pact with a best friend, TimeFold keeps each memory safe.</p><a class="link" href="#timeline">View Memory Timeline →</a></div>
+    <div class="grid two">
+      <a class="card" href="#create/Future Self"><h3>Future Letters</h3><p class="soft">Send advice, encouragement, and snapshots of your daily life to the person you are becoming.</p></a>
+      <a class="card" href="#create/Friendship"><h3>Friendship Capsules</h3><p class="soft">Two friends contribute letters to one shared capsule, unlocking your joint memories on the same future day.</p></a>
+      <a class="card" href="#create/Memories"><h3>Memory Preservation</h3><p class="soft">Browse your sealed and unlocked keepsakes chronologically on a living Memory Timeline.</p></a>
+      <div class="card"><h3>Birthday &amp; Dream Capsules</h3><p class="soft">Save a birthday wish for a milestone year or lock in personal goals to measure your growth.</p><a class="link" href="#create/Birthday">Birthday</a> · <a class="link" href="#create/Dreams">Dream</a></div>
+    </div>
+  </div>
+  <div id="about" class="wrap"><div class="card center">
+    <h2>Some Moments Deserve<br>to Be Found Again.</h2>
+    <p class="soft">Years pass faster than we expect. Take five quiet minutes tonight to leave a piece of your heart for tomorrow.</p>
+    <div class="row mid"><a class="btn light" href="#create">Write Your First Letter</a><a class="btn" href="#reveal">Preview a Capsule Reveal</a></div>
+  </div></div>
+</section>
+
+<section id="view-create" class="view wrap" hidden>
+  <p class="mono">Step 1 of 2 · Compose &amp; Seal</p><h1>Create a Time Capsule</h1>
+  <p class="soft">Write your letter, choose a category and unlock date, and watch your sealed envelope take shape beside you.</p>
+  <div class="split form-split">
+    <form id="form" class="card" novalidate>
+      <label>Capsule Title<input name="title" maxlength="80"></label>
+      <fieldset><legend>Capsule Category</legend><div class="row" id="categories"></div></fieldset>
+      <div class="grid two">
+        <div><label>Unlock Date<input type="date" name="unlock"></label><div class="row"><button type="button" class="chip" data-years="1">+1 Year</button><button type="button" class="chip" data-years="3">+3 Years</button><button type="button" class="chip" data-years="5">+5 Years</button></div></div>
+        <label>Recipient Name (Optional)<input name="recipient" maxlength="60" placeholder="Future Me"></label>
+      </div>
+      <label>Your Letter <span id="words" class="mono">0 words</span><textarea name="letter" rows="9" maxlength="5000"></textarea></label>
+      <p id="error" class="error" role="alert"></p>
+      <button class="btn light">Seal My Capsule</button>
+      <p class="soft small">Once sealed, this letter stays locked until its unlock date.</p>
+    </form>
+    <aside>
+      <div class="card"><p class="small soft">Envelope Preview <span class="pill" id="p-cat"></span></p><img src="assets/images/envelope.png" alt=""><p>Addressed to <strong id="p-to"></strong><br>Unlocks <span class="mono amber" id="p-date"></span></p></div>
+      <div class="card"><p class="small soft">Live Letter Preview</p><h3 id="p-title"></h3><p class="soft letter" id="p-letter"></p></div>
+    </aside>
+  </div>
+</section>
+
+<section id="view-capsules" class="view wrap" hidden>
+  <div class="row between"><div><p class="mono">Midnight Vault</p><h1>My Capsules</h1></div><div class="row"><a class="chip" id="tab-grid" href="#capsules">Capsule Grid</a><a class="chip" id="tab-time" href="#timeline">Memory Timeline</a></div></div>
+  <div class="grid three" id="stats"></div>
+  <div class="row between"><input id="search" type="search" placeholder="Search capsules by title or friend..." aria-label="Search capsules"><div class="row" id="filters"></div></div>
+  <div id="list"></div>
+</section>
+
+<section id="view-open" class="view wrap narrow" hidden></section>
+</main>
+
+<footer><div class="wrap bar"><div><strong class="serif">TimeFold</strong><p class="soft small">Your present self leaves a message. Your future self discovers it.</p></div><nav><a href="#home">Home</a><a href="#create">Create Capsule</a><a href="#capsules">My Capsules</a><a href="#reveal">Capsule Reveal</a></nav></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+curl.exe -L --create-dirs -o assets/images/envelope.png https://www.figma.com/api/mcp/asset/281ccd68-5046-4eb0-9a0c-e053b4d4a3e2/e154748d9a11300d.png
+curl.exe -L --create-dirs -o assets/images/opened.png https://www.figma.com/api/mcp/asset/23165c38-bed8-4d10-9cef-00930fbba73a/443e97cdc2a44c46.png
+curl.exe -L --create-dirs -o assets/icons/logo.svg https://www.figma.com/api/mcp/asset/281ccd68-5046-4eb0-9a0c-e053b4d4a3e2/aad3b37f9e0c5ee9.svg
